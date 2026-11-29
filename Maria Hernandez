@@ -1,0 +1,55 @@
+
+# Part I - Fibonacci Sequence
+
+def fibonnaci(n):
+    if n == 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        return fibonnaci(n - 1) + fibonnaci(n - 2)
+
+
+# Part II - Euclid's GCD Algorithm
+
+def gcd(a, b):
+    if b == 0:
+        return abs(a)
+    else:
+        return gcd(b, a % b)
+
+
+# Part III - String Comparison
+
+def compareTo(s1, s2):
+    # If both strings are empty, they are equal
+    if s1 == "" and s2 == "":
+        return 0
+
+    # If the first string is empty, it is smaller
+    if s1 == "":
+        return -1
+
+    # If the second string is empty, the first is larger
+    if s2 == "":
+        return 1
+
+    # Compare the first characters
+    if s1[0] < s2[0]:
+        return -1
+    elif s1[0] > s2[0]:
+        return 1
+    else:
+        # Compare the remaining characters
+        return compareTo(s1[1:], s2[1:])
+
+
+# Test the functions
+
+print("Fibonacci:", fibonnaci(6))
+
+print("GCD:", gcd(48, 18))
+
+print("String Comparison:", compareTo("apple", "banana"))
+print("String Comparison:", compareTo("hello", "hello"))
+print("String Comparison:", compareTo("zebra", "apple"))
